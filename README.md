@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Akshit Bedi — Developer Portfolio
 
-## Getting Started
+Minimal editorial portfolio for **Akshit Bedi** (SDE & AI/ML Engineer), built around architectural case studies, technical writing, and live developer telemetry. Designed with a uniform grid system, strict TypeScript data modeling, and verified project evidence.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Motion & Icons:** Framer Motion (`prefers-reduced-motion` aware), Lucide React
+- **Validation & Email:** Zod, Resend
+- **Analytics & Hosting:** Vercel Analytics, Vercel
+
+## Key Features
+
+- **Core Routes:** Landing overview (`/`), full project archive (`/projects`), deep technical case studies (`/projects/[slug]`), technical writing index (`/writing`), individual engineering articles (`/writing/[slug]`), and resume preview/download (`/resume`).
+- **Live Integrations (ISR):** Server Components fetching public repositories via the GitHub REST API and rolling 12-month LeetCode submission activity via GraphQL (`revalidate: 3600`) with `<Suspense>` skeletons and graceful fallback states.
+- **Interactive CLI Modal:** Accessible native `<dialog>` developer terminal (`Cmd/Ctrl+K`, `` ` ``, or floating trigger) with mobile command chips (`help`, `about`, `projects`, `skills`, `dsa`, `resume`, `contact`, `clear`).
+- **Contact & SEO:** Zod-validated `/api/contact` endpoint wired for Resend email delivery, one-click email copy, `sitemap.xml`, `robots.txt`, and Open Graph / Twitter metadata.
+
+## Project Structure
+
+```text
+├── public/
+│   └── resume.pdf
+├── src/
+│   ├── app/
+│   │   ├── api/contact/route.ts
+│   │   ├── projects/
+│   │   │   ├── [slug]/page.tsx
+│   │   │   └── page.tsx
+│   │   ├── resume/page.tsx
+│   │   ├── writing/
+│   │   │   ├── [slug]/page.tsx
+│   │   │   └── page.tsx
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── not-found.tsx
+│   │   ├── page.tsx
+│   │   ├── robots.ts
+│   │   └── sitemap.ts
+│   ├── components/
+│   │   ├── ArchitectureDiagram.tsx
+│   │   ├── BrandIcons.tsx
+│   │   ├── ContactSection.tsx
+│   │   ├── DeveloperTerminal.tsx
+│   │   ├── GitHubActivity.tsx
+│   │   ├── LeetCodeHeatmap.tsx
+│   │   ├── MotionProvider.tsx
+│   │   ├── ProjectCard.tsx
+│   │   ├── SiteFooter.tsx
+│   │   └── SiteHeader.tsx
+│   └── data/
+│       ├── portfolio.ts
+│       └── writing.ts
+├── .env.example
+├── next.config.ts
+├── package.json
+└── tsconfig.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Build and verify for production:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Description |
+| --- | --- |
+| `RESEND_API_KEY` | API key for sending contact form submissions through Resend. |
+| `CONTACT_TO_EMAIL` | Destination email address receiving messages from `/api/contact`. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical base URL used for Open Graph tags, `sitemap.xml`, and `robots.txt`. |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | Optional Google Search Console verification token injected into root metadata. |
